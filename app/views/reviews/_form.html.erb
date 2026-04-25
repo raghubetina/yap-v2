@@ -1,0 +1,13 @@
+<%= form_with(url: venue_reviews_path(venue), method: :post, local: true, class: "review-form") do %>
+  <div class="form-field">
+    <%= label_tag "review_rating", "Rating" %>
+    <%= select_tag "review[rating]", options_for_select((1..5).to_a, review.rating || 5), id: "review_rating" %>
+  </div>
+
+  <div class="form-field">
+    <%= label_tag "review_body", "Review" %>
+    <%= text_area_tag "review[body]", review.body, id: "review_body", rows: 5 %>
+  </div>
+
+  <%= submit_tag "Save review", class: "primary-action" %>
+<% end %>

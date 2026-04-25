@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title><%= content_for(:title) || "Rails 8 Template" %></title>
+    <title><%= content_for(:title) || "Yap" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
@@ -23,6 +23,26 @@
   </head>
 
   <body>
-    <%= yield %>
+    <header class="topbar">
+      <%= link_to "Yap", venues_path, class: "brand-link" %>
+
+      <nav class="nav-links">
+        <%= link_to "Venues", venues_path %>
+
+        <% if user_signed_in? %>
+          <%= link_to "Add venue", new_venue_path %>
+          <span class="nav-user"><%= current_user.to_s %></span>
+          <%= button_to "Sign out", destroy_user_session_path, method: :delete, class: "nav-button" %>
+        <% else %>
+          <%= link_to "Sign in", new_user_session_path %>
+          <%= link_to "Sign up", new_user_registration_path, class: "button-link" %>
+        <% end %>
+      </nav>
+    </header>
+
+    <main class="page-shell">
+      <%= render "shared/flashes" %>
+      <%= yield %>
+    </main>
   </body>
 </html>

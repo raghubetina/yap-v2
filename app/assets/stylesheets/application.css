@@ -15,4 +15,455 @@
    interferes with Turbo's scroll preservation during morphs. */
 :root {
   scroll-behavior: auto !important;
+  color: #17201a;
+  background: #f7f7f2;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f7f7f2;
+  color: #17201a;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: #8aa399;
+  text-underline-offset: 3px;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 64px;
+  padding: 12px clamp(16px, 4vw, 44px);
+  background: rgba(247, 247, 242, 0.96);
+  border-bottom: 1px solid #d9ded3;
+  backdrop-filter: blur(12px);
+}
+
+.brand-link {
+  font-size: 22px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  text-decoration: none;
+}
+
+.nav-user {
+  color: #5b665d;
+}
+
+.nav-button {
+  border: 0;
+  padding: 0;
+  color: #17201a;
+  background: transparent;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: #8aa399;
+  text-underline-offset: 3px;
+}
+
+.page-shell {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 32px 0 64px;
+}
+
+.toolbar,
+.page-heading,
+.venue-detail-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 4px;
+  font-size: clamp(34px, 5vw, 56px);
+  line-height: 1;
+}
+
+h2 {
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.toolbar p,
+.venue-detail-header p,
+.venue-card p,
+.read-only-place span {
+  color: #5b665d;
+}
+
+.primary-action,
+.secondary-action,
+.danger-action,
+.button-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 10px 16px;
+  border-radius: 6px;
+  border: 1px solid #17201a;
+  background: #17201a;
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.secondary-action {
+  border-color: #8aa399;
+  background: #ffffff;
+  color: #17201a;
+}
+
+.danger-action,
+.quiet-danger {
+  border-color: #a6423b;
+  background: #a6423b;
+  color: #ffffff;
+}
+
+.quiet-danger {
+  min-height: 36px;
+  padding: 7px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.quiet-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  color: #53675f;
+  font-weight: 700;
+}
+
+.filter-band,
+.venue-form,
+.review-form-panel,
+.reviews-list,
+.venue-detail,
+.auth-page {
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #d9ded3;
+  border-radius: 8px;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: minmax(180px, 2fr) minmax(160px, 1fr) minmax(160px, 1fr) auto;
+  gap: 14px;
+  align-items: end;
+}
+
+.filters label,
+.form-field {
+  display: grid;
+  gap: 7px;
+}
+
+.filters span,
+.form-field label,
+.checkbox-row {
+  color: #425148;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+input,
+select,
+textarea,
+gmp-place-autocomplete {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid #b8c2b7;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #17201a;
+}
+
+input,
+select,
+textarea {
+  padding: 9px 11px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.filter-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.map-panel {
+  height: 360px;
+  margin: 24px 0;
+  border: 1px solid #d9ded3;
+  border-radius: 8px;
+  background: #dfe8de;
+  overflow: hidden;
+}
+
+.detail-map {
+  height: 320px;
+}
+
+.map-empty {
+  display: grid;
+  place-items: center;
+  color: #53675f;
+  font-weight: 700;
+}
+
+.map-empty:empty::after {
+  content: "Map unavailable";
+}
+
+.venue-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.venue-card,
+.review-item,
+.empty-state {
+  padding: 18px;
+  background: #ffffff;
+  border: 1px solid #d9ded3;
+  border-radius: 8px;
+}
+
+.venue-card-main {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.venue-card h2 {
+  margin-bottom: 6px;
+  font-size: 20px;
+}
+
+.venue-card h2 a {
+  text-decoration: none;
+}
+
+.rating-pill {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #eef2e9;
+  color: #314b3c;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.rating-pill.large {
+  min-height: 42px;
+  padding-inline: 14px;
+}
+
+.meta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: #f0e7d8;
+  color: #493c27;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.venue-note,
+.venue-description {
+  color: #34443a;
+}
+
+.narrow-page,
+.auth-page {
+  width: min(720px, 100%);
+  margin: 0 auto;
+}
+
+.venue-form {
+  display: grid;
+  gap: 18px;
+}
+
+.place-picker-host {
+  min-height: 48px;
+}
+
+.field-status {
+  min-height: 20px;
+  margin: 0;
+  color: #a6423b;
+  font-weight: 700;
+}
+
+.selected-place,
+.read-only-place {
+  display: grid;
+  gap: 4px;
+  padding: 14px;
+  border-radius: 8px;
+  background: #eef2e9;
+}
+
+.form-errors,
+.flash {
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  border: 1px solid #a6423b;
+  background: #fff4f1;
+  color: #7a211b;
+}
+
+.flash-notice {
+  border-color: #8aa399;
+  background: #edf7f2;
+  color: #274d3c;
+}
+
+.detail-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.attributions {
+  margin: -10px 0 18px;
+  color: #5b665d;
+  font-size: 13px;
+}
+
+.review-layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 360px) 1fr;
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.review-form {
+  display: grid;
+  gap: 16px;
+}
+
+.reviews-list {
+  display: grid;
+  gap: 12px;
+}
+
+.review-item {
+  display: grid;
+  gap: 10px;
+}
+
+.review-item > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.checkbox-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.checkbox-row input {
+  width: auto;
+  min-height: auto;
+}
+
+@media (max-width: 780px) {
+  .topbar,
+  .toolbar,
+  .page-heading,
+  .venue-detail-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .nav-links {
+    justify-content: flex-start;
+  }
+
+  .filters,
+  .review-layout,
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .map-panel {
+    height: 300px;
+  }
 }
