@@ -18,3 +18,7 @@ Layout/SpaceInsideParens:
 # Allow blank lines
 Layout/EmptyLinesAroundBlockBody:
   Enabled: false
+
+# AppDev author mode intentionally keeps foreign keys visible on associations.
+Rails/RedundantForeignKey:
+  Enabled: false
