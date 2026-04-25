@@ -1,0 +1,39 @@
+<%= form_with(url: venues_path, method: :post, local: true, class: "venue-form", data: { :controller => "place-picker", :place_picker_api_key_value => google_maps_browser_key }) do %>
+  <% if venue.errors.any? %>
+    <div class="form-errors">
+      <% venue.errors.full_messages.each do |message| %>
+        <p><%= message %></p>
+      <% end %>
+    </div>
+  <% end %>
+
+  <div class="form-field">
+    <label>Venue</label>
+    <div class="place-picker-host" data-place-picker-target="host"></div>
+    <p class="field-status" data-place-picker-target="status"></p>
+  </div>
+
+  <div class="selected-place" data-place-picker-target="summary" hidden></div>
+
+  <%= hidden_field_tag "venue[google_place_id]", venue.google_place_id, data: { :place_picker_target => "googlePlaceId" } %>
+  <%= hidden_field_tag "venue[name]", venue.name, data: { :place_picker_target => "name" } %>
+  <%= hidden_field_tag "venue[formatted_address]", venue.formatted_address, data: { :place_picker_target => "formattedAddress" } %>
+  <%= hidden_field_tag "venue[latitude]", venue.latitude, data: { :place_picker_target => "latitude" } %>
+  <%= hidden_field_tag "venue[longitude]", venue.longitude, data: { :place_picker_target => "longitude" } %>
+  <%= hidden_field_tag "venue[google_primary_type]", venue.google_primary_type, data: { :place_picker_target => "googlePrimaryType" } %>
+  <%= hidden_field_tag "venue[google_types_json]", venue.google_types.to_json, data: { :place_picker_target => "googleTypesJson" } %>
+  <%= hidden_field_tag "venue[google_address_components_json]", venue.google_address_components.to_json, data: { :place_picker_target => "googleAddressComponentsJson" } %>
+  <%= hidden_field_tag "venue[google_attributions_json]", venue.google_attributions.to_json, data: { :place_picker_target => "googleAttributionsJson" } %>
+
+  <div class="form-field">
+    <%= label_tag "venue_neighborhood_name", "Neighborhood" %>
+    <%= text_field_tag "venue[neighborhood_name]", venue.neighborhood_name, id: "venue_neighborhood_name", data: { :place_picker_target => "neighborhoodName" } %>
+  </div>
+
+  <div class="form-field">
+    <%= label_tag "venue_description", "Local note" %>
+    <%= text_area_tag "venue[description]", venue.description, id: "venue_description", rows: 4 %>
+  </div>
+
+  <%= submit_tag "Save venue", class: "primary-action", data: { :place_picker_target => "submit" } %>
+<% end %>

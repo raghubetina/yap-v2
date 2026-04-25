@@ -1,0 +1,28 @@
+<% content_for(:title, "Sign in") %>
+
+<section class="auth-page">
+  <h1>Sign in</h1>
+
+  <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { :class => "venue-form" }) do |f| %>
+    <div class="form-field">
+      <%= f.label :email %>
+      <%= f.email_field :email, autofocus: true, autocomplete: "email" %>
+    </div>
+
+    <div class="form-field">
+      <%= f.label :password %>
+      <%= f.password_field :password, autocomplete: "current-password" %>
+    </div>
+
+    <% if devise_mapping.rememberable? %>
+      <label class="checkbox-row">
+        <%= f.check_box :remember_me %>
+        <span>Remember me</span>
+      </label>
+    <% end %>
+
+    <%= f.submit "Sign in", class: "primary-action" %>
+  <% end %>
+
+  <p><%= link_to "Create an account", new_user_registration_path %></p>
+</section>

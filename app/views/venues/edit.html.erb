@@ -1,0 +1,35 @@
+<% content_for(:title, "Edit #{@venue.name}") %>
+
+<section class="narrow-page">
+  <div class="page-heading">
+    <h1>Edit venue</h1>
+    <%= link_to "Back", venue_path(@venue), class: "quiet-link" %>
+  </div>
+
+  <%= form_with(model: @venue, url: venue_path(@venue), method: :patch, local: true, class: "venue-form") do %>
+    <% if @venue.errors.any? %>
+      <div class="form-errors">
+        <% @venue.errors.full_messages.each do |message| %>
+          <p><%= message %></p>
+        <% end %>
+      </div>
+    <% end %>
+
+    <div class="read-only-place">
+      <strong><%= @venue.name %></strong>
+      <span><%= @venue.formatted_address %></span>
+    </div>
+
+    <div class="form-field">
+      <%= label_tag "venue_neighborhood_name", "Neighborhood" %>
+      <%= text_field_tag "venue[neighborhood_name]", @venue.neighborhood_name, id: "venue_neighborhood_name" %>
+    </div>
+
+    <div class="form-field">
+      <%= label_tag "venue_description", "Local note" %>
+      <%= text_area_tag "venue[description]", @venue.description, id: "venue_description", rows: 4 %>
+    </div>
+
+    <%= submit_tag "Save changes", class: "primary-action" %>
+  <% end %>
+</section>

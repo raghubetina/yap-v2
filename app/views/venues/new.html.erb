@@ -1,0 +1,10 @@
+<% content_for(:title, "Add venue") %>
+
+<section class="narrow-page">
+  <div class="page-heading">
+    <h1>Add venue</h1>
+    <%= link_to "Back", venues_path, class: "quiet-link" %>
+  </div>
+
+  <%= render partial: "venues/form", locals: { :venue => @venue } %>
+</section>

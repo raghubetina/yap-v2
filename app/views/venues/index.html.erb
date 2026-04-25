@@ -1,0 +1,56 @@
+<% content_for(:title, "Yap venues") %>
+
+<section class="toolbar">
+  <div>
+    <h1>Venues</h1>
+    <p><%= pluralize(@venues.size, "venue") %> found</p>
+  </div>
+
+  <% if user_signed_in? %>
+    <%= link_to "Add venue", new_venue_path, class: "primary-action" %>
+  <% else %>
+    <%= link_to "Sign in to add venues", new_user_session_path, class: "primary-action" %>
+  <% end %>
+</section>
+
+<section class="filter-band">
+  <%= form_with(url: venues_path, method: :get, local: true, class: "filters") do %>
+    <label>
+      <span>Search</span>
+      <%= text_field_tag "query", @query, placeholder: "Name, address, or note" %>
+    </label>
+
+    <label>
+      <span>Category</span>
+      <%= select_tag "category_id", options_from_collection_for_select(@categories, :id, :name, @category_id), include_blank: "Any category" %>
+    </label>
+
+    <label>
+      <span>Neighborhood</span>
+      <%= select_tag "neighborhood_name", options_for_select(@neighborhood_names, @neighborhood_name), include_blank: "Any neighborhood" %>
+    </label>
+
+    <div class="filter-actions">
+      <%= submit_tag "Filter", class: "secondary-action" %>
+      <%= link_to "Clear", venues_path, class: "quiet-link" %>
+    </div>
+  <% end %>
+</section>
+
+<section
+  class="map-panel"
+  data-controller="map"
+  data-map-api-key-value="<%= google_maps_browser_key %>"
+  data-map-markers-value="<%= @map_markers.to_json %>">
+</section>
+
+<section class="venue-grid">
+  <% if @venues.any? %>
+    <%= render partial: "venues/venue", collection: @venues, as: :venue %>
+  <% else %>
+    <div class="empty-state">
+      <h2>No venues yet</h2>
+      <p>Add the first venue from Google Places.</p>
+    </div>
+  <% end %>
+</section>

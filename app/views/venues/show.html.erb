@@ -1,0 +1,85 @@
+<% content_for(:title, @venue.name) %>
+
+<section class="venue-detail">
+  <div class="venue-detail-header">
+    <div>
+      <h1><%= @venue.name %></h1>
+      <p><%= @venue.formatted_address %></p>
+    </div>
+
+    <span class="rating-pill large"><%= venue_rating_label(@venue) %></span>
+  </div>
+
+  <div class="meta-row">
+    <% if @venue.neighborhood_name.present? %>
+      <%= link_to @venue.neighborhood_name, venues_path(:neighborhood_name => @venue.neighborhood_name), class: "tag" %>
+    <% end %>
+
+    <% @venue.categories.order(:name).each do |category| %>
+      <%= link_to category.name, venues_path(:category_id => category.id), class: "tag" %>
+    <% end %>
+  </div>
+
+  <% if @venue.description.present? %>
+    <div class="venue-description"><%= simple_format(@venue.description) %></div>
+  <% end %>
+
+  <section
+    class="map-panel detail-map"
+    data-controller="map"
+    data-map-api-key-value="<%= google_maps_browser_key %>"
+    data-map-markers-value="<%= @map_markers.to_json %>">
+  </section>
+
+  <% if @venue.google_attributions.any? %>
+    <div class="attributions">
+      <% @venue.google_attributions.each do |attribution| %>
+        <% if attribution.fetch("providerURI", "").present? %>
+          <%= link_to attribution.fetch("provider", "Google"), attribution.fetch("providerURI") %>
+        <% else %>
+          <span><%= attribution.fetch("provider", "Google") %></span>
+        <% end %>
+      <% end %>
+    </div>
+  <% end %>
+
+  <div class="detail-actions">
+    <%= link_to "Edit", edit_venue_path(@venue), class: "secondary-action" if user_signed_in? %>
+    <%= button_to "Delete", venue_path(@venue), method: :delete, class: "danger-action" if user_signed_in? %>
+  </div>
+</section>
+
+<section class="review-layout">
+  <div class="review-form-panel">
+    <h2><%= @review.persisted? ? "Update your review" : "Add review" %></h2>
+
+    <% if user_signed_in? %>
+      <%= render partial: "reviews/form", locals: { :venue => @venue, :review => @review } %>
+    <% else %>
+      <p><%= link_to "Sign in", new_user_session_path %> to review this venue.</p>
+    <% end %>
+  </div>
+
+  <div class="reviews-list">
+    <h2>Reviews</h2>
+
+    <% if @reviews.any? %>
+      <% @reviews.each do |review| %>
+        <article class="review-item">
+          <div>
+            <strong><%= review.reviewer.to_s %></strong>
+            <span><%= rating_stars(review.rating) %></span>
+          </div>
+
+          <%= simple_format(review.body) %>
+
+          <% if user_signed_in? && review.reviewer == current_user %>
+            <%= button_to "Delete review", review_path(review), method: :delete, class: "quiet-danger" %>
+          <% end %>
+        </article>
+      <% end %>
+    <% else %>
+      <p>No reviews yet.</p>
+    <% end %>
+  </div>
+</section>
