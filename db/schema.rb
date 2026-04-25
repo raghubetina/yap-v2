@@ -10,9 +10,31 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_03_13_202311) do
+ActiveRecord::Schema[8.0].define(version: 2026_04_25_230400) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "categories", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "google_type"
+    t.integer "venue_categories_count", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["google_type"], name: "index_categories_on_google_type", unique: true
+    t.index ["name"], name: "index_categories_on_name", unique: true
+  end
+
+  create_table "reviews", force: :cascade do |t|
+    t.bigint "venue_id", null: false
+    t.bigint "reviewer_id", null: false
+    t.integer "rating", null: false
+    t.text "body", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["reviewer_id"], name: "index_reviews_on_reviewer_id"
+    t.index ["venue_id", "reviewer_id"], name: "index_reviews_on_venue_id_and_reviewer_id", unique: true
+    t.index ["venue_id"], name: "index_reviews_on_venue_id"
+  end
 
   create_table "solid_cable_messages", force: :cascade do |t|
     t.binary "channel", null: false
@@ -156,10 +178,61 @@ ActiveRecord::Schema[8.0].define(version: 2025_03_13_202311) do
     t.index ["key"], name: "index_solid_queue_semaphores_on_key", unique: true
   end
 
+  create_table "users", force: :cascade do |t|
+    t.string "first_name", null: false
+    t.string "last_name", null: false
+    t.boolean "admin", default: false, null: false
+    t.string "email", default: "", null: false
+    t.string "encrypted_password", default: "", null: false
+    t.string "reset_password_token"
+    t.datetime "reset_password_sent_at"
+    t.datetime "remember_created_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["email"], name: "index_users_on_email", unique: true
+    t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
+  end
+
+  create_table "venue_categories", force: :cascade do |t|
+    t.bigint "venue_id", null: false
+    t.bigint "category_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["category_id"], name: "index_venue_categories_on_category_id"
+    t.index ["venue_id", "category_id"], name: "index_venue_categories_on_venue_id_and_category_id", unique: true
+    t.index ["venue_id"], name: "index_venue_categories_on_venue_id"
+  end
+
+  create_table "venues", force: :cascade do |t|
+    t.string "google_place_id", null: false
+    t.string "name", null: false
+    t.string "formatted_address"
+    t.decimal "latitude", precision: 10, scale: 6
+    t.decimal "longitude", precision: 10, scale: 6
+    t.string "google_primary_type"
+    t.jsonb "google_types", default: [], null: false
+    t.jsonb "google_address_components", default: [], null: false
+    t.jsonb "google_attributions", default: [], null: false
+    t.string "neighborhood_name"
+    t.text "description"
+    t.datetime "place_id_refreshed_at"
+    t.integer "reviews_count", default: 0, null: false
+    t.integer "venue_categories_count", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["google_place_id"], name: "index_venues_on_google_place_id", unique: true
+    t.index ["google_primary_type"], name: "index_venues_on_google_primary_type"
+    t.index ["neighborhood_name"], name: "index_venues_on_neighborhood_name"
+  end
+
+  add_foreign_key "reviews", "users", column: "reviewer_id"
+  add_foreign_key "reviews", "venues"
   add_foreign_key "solid_queue_blocked_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
   add_foreign_key "solid_queue_claimed_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
   add_foreign_key "solid_queue_failed_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
   add_foreign_key "solid_queue_ready_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
   add_foreign_key "solid_queue_recurring_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
   add_foreign_key "solid_queue_scheduled_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
+  add_foreign_key "venue_categories", "categories"
+  add_foreign_key "venue_categories", "venues"
 end
